@@ -1,0 +1,438 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Precifica Fácil: calcule custos, preços de venda e lucratividade para seu negócio.">
+
+    <meta name="theme-color" content="#123B35">
+
+    <title>Precifica Fácil | Gestão e Precificação</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/storage.js" defer></script>
+    <script src="js/calculator.js" defer></script>
+    <script src="js/app.js" defer></script>
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="header">
+
+        <div class="container header-content">
+
+            <a href="index.html" class="brand">
+                <span class="brand-icon">PF</span>
+
+                <span class="brand-name">
+                    Precifica<span>Fácil</span>
+                </span>
+            </a>
+
+            <button class="menu-button" id="menuButton"
+                aria-label="Abrir menu" aria-expanded="false">
+                ☰
+            </button>
+
+            <nav class="navigation" id="navigation">
+                <a href="#inicio">Início</a>
+                <a href="#calculadora">Calculadora</a>
+                <a href="#historico">Meus cálculos</a>
+            </nav>
+
+        </div>
+
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main>
+
+        <!-- APRESENTAÇÃO -->
+        <section class="hero" id="inicio">
+
+            <div class="container hero-content">
+
+                <div class="hero-text">
+
+                    <span class="eyebrow">
+                        GESTÃO INTELIGENTE PARA SEU NEGÓCIO
+                    </span>
+
+                    <h1>
+                        Saiba quanto custa.
+                        Descubra quanto cobrar.
+                    </h1>
+
+                    <p>
+                        Organize seus custos, forme preços de venda
+                        e acompanhe seus lucros em um só lugar.
+                    </p>
+
+                    <a href="#calculadora" class="button button-primary">
+                        Começar agora
+                    </a>
+
+                </div>
+
+                <div class="hero-card">
+
+                    <span class="hero-card-label">
+                        Seu negócio merece crescer
+                    </span>
+
+                    <div class="hero-card-icon">↗</div>
+
+                    <h2>Mais controle.</h2>
+                    <h2>Melhores decisões.</h2>
+
+                    <p>
+                        Transforme seus números em decisões melhores.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- INDICADORES -->
+        <section class="container dashboard" id="dashboard">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">VISÃO GERAL</span>
+                    <h2>Resumo financeiro</h2>
+                </div>
+            </div>
+
+            <div class="summary-grid">
+
+                <article class="summary-card">
+                    <span>Total de cálculos</span>
+                    <strong id="totalCalculations">0</strong>
+                    <small>Registros salvos</small>
+                </article>
+
+                <article class="summary-card">
+                    <span>Último preço calculado</span>
+                    <strong id="lastPrice">R$ 0,00</strong>
+                    <small>Último cálculo realizado</small>
+                </article>
+
+                <article class="summary-card">
+                    <span>Lucro estimado</span>
+                    <strong id="lastProfit">R$ 0,00</strong>
+                    <small>Último cálculo realizado</small>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- CALCULADORA -->
+        <section class="container calculator-section" id="calculadora">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">FERRAMENTA PRINCIPAL</span>
+                    <h2>Calculadora de preços</h2>
+                    <p>
+                        Preencha as informações para calcular
+                        o preço ideal de venda.
+                    </p>
+                </div>
+            </div>
+
+            <form id="pricingForm">
+
+                <!-- DADOS DO PRODUTO -->
+                <div class="form-card">
+
+                    <h3>01. Identificação</h3>
+
+                    <div class="form-grid">
+
+                        <div class="form-group full-width">
+                            <label for="productName">
+                                Nome do produto ou serviço
+                            </label>
+
+                            <input
+                                type="text"
+                                id="productName"
+                                placeholder="Ex.: Bolo de chocolate"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="businessType">
+                                Tipo de negócio
+                            </label>
+
+                            <select id="businessType">
+                                <option value="producao">Produção</option>
+                                <option value="comercio">Comércio</option>
+                                <option value="servico">Serviços</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="quantity">
+                                Quantidade
+                            </label>
+
+                            <input
+                                type="number"
+                                id="quantity"
+                                min="1"
+                                step="1"
+                                value="1"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- CUSTOS -->
+                <div class="form-card">
+
+                    <h3>02. Custos diretos</h3>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="materials">
+                                Materiais ou mercadoria (R$)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="materials"
+                                min="0"
+                                step="0.01"
+                                value="0"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="labor">
+                                Mão de obra (R$)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="labor"
+                                min="0"
+                                step="0.01"
+                                value="0"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="packaging">
+                                Embalagens (R$)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="packaging"
+                                min="0"
+                                step="0.01"
+                                value="0"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="otherCosts">
+                                Outros custos (R$)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="otherCosts"
+                                min="0"
+                                step="0.01"
+                                value="0"
+                            >
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- DESPESAS E MARGEM -->
+                <div class="form-card">
+
+                    <h3>03. Despesas e lucratividade</h3>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="fixedExpenses">
+                                Despesas fixas (R$)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="fixedExpenses"
+                                min="0"
+                                step="0.01"
+                                value="0"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fees">
+                                Taxas e impostos (%)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="fees"
+                                min="0"
+                                max="99"
+                                step="0.1"
+                                value="0"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profitMargin">
+                                Margem desejada (%)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="profitMargin"
+                                min="0"
+                                max="99"
+                                step="0.1"
+                                value="30"
+                            >
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <button type="submit" class="button button-primary calculate-button">
+                    Calcular preço de venda
+                </button>
+
+            </form>
+
+            <!-- RESULTADO -->
+            <section class="result-section hidden" id="resultSection">
+
+                <div class="result-header">
+                    <span class="eyebrow">RESULTADO DO CÁLCULO</span>
+                    <h2 id="resultProductName">Produto</h2>
+                </div>
+
+                <div class="recommended-price">
+
+                    <span>Preço recomendado por unidade</span>
+
+                    <strong id="recommendedPrice">
+                        R$ 0,00
+                    </strong>
+
+                </div>
+
+                <div class="result-grid">
+
+                    <div class="result-card">
+                        <span>Custo por unidade</span>
+                        <strong id="unitCost">R$ 0,00</strong>
+                    </div>
+
+                    <div class="result-card">
+                        <span>Preço de equilíbrio</span>
+                        <strong id="breakEvenPrice">R$ 0,00</strong>
+                    </div>
+
+                    <div class="result-card">
+                        <span>Lucro por unidade</span>
+                        <strong id="unitProfit">R$ 0,00</strong>
+                    </div>
+
+                    <div class="result-card">
+                        <span>Lucro total estimado</span>
+                        <strong id="totalProfit">R$ 0,00</strong>
+                    </div>
+
+                </div>
+
+                <div class="result-actions">
+
+                    <button type="button" class="button button-primary" id="saveCalculation">
+                        Salvar cálculo
+                    </button>
+
+                    <button type="button" class="button button-secondary" id="newCalculation">
+                        Novo cálculo
+                    </button>
+
+                </div>
+
+            </section>
+
+        </section>
+
+        <!-- HISTÓRICO -->
+        <section class="container history-section" id="historico">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">ORGANIZAÇÃO</span>
+                    <h2>Meus cálculos</h2>
+                    <p>Consulte seus registros anteriores.</p>
+                </div>
+            </div>
+
+            <div id="historyList" class="history-list">
+
+                <div class="empty-state">
+                    <span>📊</span>
+                    <p>Nenhum cálculo salvo até o momento.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="footer">
+
+        <div class="container">
+
+            <a href="#inicio" class="brand footer-brand">
+                <span class="brand-icon">PF</span>
+                <span class="brand-name">
+                    Precifica<span>Fácil</span>
+                </span>
+            </a>
+
+            <p>
+                Preço certo. Lucro calculado. Negócio organizado.
+            </p>
+
+            <small>
+                © 2026 Precifica Fácil. Todos os direitos reservados.
+            </small>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
