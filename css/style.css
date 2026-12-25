@@ -1,0 +1,711 @@
+
+/* =========================================
+   PRECIFICA FACIL
+   CSS PRINCIPAL - VERSAO 1.0
+========================================= */
+
+/* 1. CONFIGURACOES GERAIS */
+
+:root {
+    --primary: #176B57;
+    --primary-dark: #123B35;
+    --primary-light: #E2F3EC;
+
+    --background: #F5F8F6;
+    --surface: #FFFFFF;
+
+    --text: #172B27;
+    --text-light: #71817B;
+
+    --border: #E2EAE5;
+
+    --success: #16865D;
+    --danger: #C0392B;
+
+    --shadow: 0 8px 25px rgba(18, 59, 53, 0.06);
+
+    --radius: 16px;
+}
+
+/* 2. RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.container {
+    width: 100%;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding-left: 22px;
+    padding-right: 22px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* 3. CABECALHO */
+
+.header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-content {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+}
+
+.brand-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--primary);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    letter-spacing: -1px;
+}
+
+.brand-name {
+    font-size: 19px;
+    letter-spacing: -0.7px;
+}
+
+.brand-name span {
+    color: var(--primary);
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.navigation a {
+    color: var(--text-light);
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.navigation a:hover {
+    color: var(--primary);
+}
+
+.menu-button {
+    display: none;
+    border: 0;
+    background: var(--primary-light);
+    color: var(--primary);
+    padding: 9px 13px;
+    border-radius: 9px;
+    font-size: 21px;
+}
+
+/* 4. APRESENTACAO */
+
+.hero {
+    background: linear-gradient(
+        120deg,
+        #123B35 0%,
+        #176B57 100%
+    );
+
+    color: white;
+    padding: 85px 0;
+    overflow: hidden;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.eyebrow {
+    display: inline-block;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.hero .eyebrow {
+    color: #A8DCC9;
+}
+
+.hero-text h1 {
+    font-size: clamp(35px, 5vw, 55px);
+    line-height: 1.12;
+    letter-spacing: -2px;
+    max-width: 650px;
+    margin-bottom: 22px;
+}
+
+.hero-text p {
+    max-width: 520px;
+    color: #D5E8E0;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.hero-card {
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    border-radius: 22px;
+    padding: 30px;
+    backdrop-filter: blur(10px);
+}
+
+.hero-card-label {
+    color: #B9E0D1;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.hero-card-icon {
+    width: 62px;
+    height: 62px;
+    background: rgba(255, 255, 255, 0.15);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 17px;
+    font-size: 34px;
+    margin: 28px 0 22px;
+}
+
+.hero-card h2 {
+    font-size: 24px;
+    line-height: 1.3;
+}
+
+.hero-card p {
+    color: #D5E8E0;
+    font-size: 13px;
+    margin-top: 14px;
+}
+
+/* 5. BOTOES */
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 11px;
+    padding: 13px 22px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+.button-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.hero .button-primary {
+    background: white;
+    color: var(--primary-dark);
+}
+
+.button-primary:hover {
+    background: var(--primary-dark);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.hero .button-primary:hover {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+}
+
+.button-secondary {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.button-secondary:hover {
+    background: #CCE9DC;
+}
+
+.calculate-button {
+    width: 100%;
+    margin-top: 5px;
+    min-height: 50px;
+}
+
+/* 6. TITULOS DE SECAO */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 23px;
+}
+
+.section-heading h2 {
+    font-size: 25px;
+    letter-spacing: -0.8px;
+}
+
+.section-heading p {
+    color: var(--text-light);
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+/* 7. RESUMO FINANCEIRO */
+
+.dashboard {
+    padding-top: 65px;
+    padding-bottom: 35px;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+}
+
+.summary-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 23px;
+    box-shadow: var(--shadow);
+}
+
+.summary-card span,
+.summary-card small {
+    display: block;
+    color: var(--text-light);
+    font-size: 12px;
+}
+
+.summary-card strong {
+    display: block;
+    font-size: 25px;
+    margin: 10px 0 5px;
+    letter-spacing: -0.8px;
+}
+
+.summary-card small {
+    font-size: 11px;
+}
+
+/* 8. CALCULADORA */
+
+.calculator-section {
+    padding-top: 40px;
+    padding-bottom: 70px;
+}
+
+.form-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 25px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+}
+
+.form-card h3 {
+    font-size: 16px;
+    margin-bottom: 22px;
+    color: var(--primary-dark);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 19px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-light);
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    min-height: 47px;
+    border: 1px solid var(--border);
+    background: #FAFCFB;
+    color: var(--text);
+    border-radius: 10px;
+    padding: 11px 13px;
+    outline: none;
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(23, 107, 87, 0.10);
+}
+
+.form-group input::placeholder {
+    color: #A5B0AA;
+}
+
+/* 9. RESULTADOS */
+
+.result-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+    margin-top: 25px;
+    box-shadow: var(--shadow);
+}
+
+.result-header h2 {
+    font-size: 22px;
+}
+
+.recommended-price {
+    background: var(--primary-dark);
+    color: white;
+    border-radius: 16px;
+    padding: 27px;
+    margin: 22px 0;
+}
+
+.recommended-price span {
+    display: block;
+    font-size: 13px;
+    color: #C4E2D6;
+}
+
+.recommended-price strong {
+    display: block;
+    font-size: 37px;
+    letter-spacing: -1px;
+    margin-top: 7px;
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.result-card {
+    background: var(--background);
+    border: 1px solid var(--border);
+    padding: 17px;
+    border-radius: 12px;
+}
+
+.result-card span {
+    display: block;
+    color: var(--text-light);
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.result-card strong {
+    font-size: 18px;
+}
+
+.result-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.result-actions .button {
+    flex: 1;
+}
+
+/* 10. HISTORICO */
+
+.history-section {
+    padding-top: 30px;
+    padding-bottom: 75px;
+}
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.empty-state {
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--text-light);
+}
+
+.empty-state span {
+    font-size: 35px;
+}
+
+.empty-state p {
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+/* 11. RODAPE */
+
+.footer {
+    background: var(--primary-dark);
+    color: white;
+    padding: 40px 0;
+    text-align: center;
+}
+
+.footer-brand {
+    justify-content: center;
+    margin-bottom: 13px;
+}
+
+.footer .brand-name span {
+    color: #A8DCC9;
+}
+
+.footer p {
+    color: #C4DED3;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.footer small {
+    color: #91B5A7;
+    font-size: 11px;
+}
+
+/* 12. RESPONSIVIDADE - TABLETS */
+
+@media (max-width: 850px) {
+
+    .hero-content {
+        grid-template-columns: 1fr 0.8fr;
+        gap: 30px;
+    }
+
+    .hero-text h1 {
+        font-size: 39px;
+    }
+
+    .navigation {
+        gap: 18px;
+    }
+
+}
+
+/* 13. RESPONSIVIDADE - CELULARES */
+
+@media (max-width: 650px) {
+
+    .container {
+        padding-left: 17px;
+        padding-right: 17px;
+    }
+
+    .header-content {
+        min-height: 66px;
+    }
+
+    .brand-name {
+        font-size: 17px;
+    }
+
+    .brand-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .menu-button {
+        display: block;
+    }
+
+    .navigation {
+        display: none;
+        position: absolute;
+        top: 66px;
+        left: 0;
+        width: 100%;
+        padding: 18px;
+        background: white;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+    .navigation.active {
+        display: flex;
+    }
+
+    .hero {
+        padding: 55px 0;
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .hero-text h1 {
+        font-size: 36px;
+        letter-spacing: -1.3px;
+    }
+
+    .hero-text p {
+        font-size: 14px;
+    }
+
+    .hero-card {
+        padding: 23px;
+    }
+
+    .hero-card-icon {
+        margin: 18px 0;
+    }
+
+    .dashboard {
+        padding-top: 43px;
+    }
+
+    .summary-grid {
+        grid-template-columns: 1fr;
+        gap: 11px;
+    }
+
+    .summary-card {
+        padding: 17px;
+    }
+
+    .summary-card strong {
+        font-size: 22px;
+    }
+
+    .section-heading h2 {
+        font-size: 22px;
+    }
+
+    .form-card {
+        padding: 19px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .result-section {
+        padding: 20px;
+    }
+
+    .recommended-price {
+        padding: 22px;
+    }
+
+    .recommended-price strong {
+        font-size: 31px;
+    }
+
+    .result-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .result-card {
+        padding: 13px;
+    }
+
+    .result-card strong {
+        font-size: 15px;
+    }
+
+    .result-actions {
+        flex-direction: column;
+    }
+
+    .footer {
+        padding: 35px 0;
+    }
+
+}
+
+/* 14. CELULARES PEQUENOS */
+
+@media (max-width: 360px) {
+
+    .hero-text h1 {
+        font-size: 31px;
+    }
+
+    .result-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .recommended-price strong {
+        font-size: 27px;
+    }
+
+}
