@@ -15,6 +15,7 @@
       const calculations = JSON.parse(data);
 
       return Array.isArray(calculations) ? calculations : [];
+
     } catch (error) {
       console.error("Erro ao carregar histórico:", error);
       return [];
@@ -23,16 +24,19 @@
 
   function save(calculation) {
     if (!calculation || typeof calculation !== "object") {
-      throw new Error("Cálculo inválido.");
+      throw new Error("Não foi possível salvar: cálculo inválido.");
     }
 
     const calculations = getAll();
 
     const newCalculation = {
       ...calculation,
-      id: calculation.id || (
-        Date.now().toString() + Math.random().toString(36).slice(2)
+
+      id: (
+        Date.now().toString() +
+        Math.random().toString(36).slice(2)
       ),
+
       savedAt: new Date().toISOString()
     };
 
@@ -45,32 +49,45 @@
       );
 
       return newCalculation;
+
     } catch (error) {
-      throw new Error("Não foi possível salvar. Verifique o espaço disponível no navegador.");
+      throw new Error(
+        "Não foi possível salvar o cálculo. Verifique o armazenamento do navegador."
+      );
     }
   }
 
   function remove(id) {
-    const calculations = getAll().filter(
-      item => item.id !== id
-    );
+    const calculations = getAll().filter(function (item) {
+      return item.id !== id;
+    });
 
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(calculations)
-    );
+    try {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(calculations)
+      );
 
-    return calculations;
+      return calculations;
+
+    } catch (error) {
+      throw new Error("Não foi possível excluir o cálculo.");
+    }
   }
 
   function clear() {
-    localStorage.removeItem(STORAGE_KEY);
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch (error) {
+      throw new Error("Não foi possível limpar o histórico.");
+    }
   }
 
   window.PrecificaStorage = {
-    getAll,
-    save,
-    remove,
-    clear
+    getAll: getAll,
+    save: save,
+    remove: remove,
+    clear: clear
   };
+
 })();
