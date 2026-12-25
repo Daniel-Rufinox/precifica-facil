@@ -5,8 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Precifica Fácil: calcule custos, preços de venda e lucratividade para seu negócio.">
-
+    <meta name="description" content="Precifica Fácil: calcule custos, consumo de recursos, preços de venda e lucratividade para seu negócio.">
     <meta name="theme-color" content="#123B35">
 
     <title>Precifica Fácil | Gestão e Precificação</title>
@@ -22,12 +21,10 @@
 
     <!-- CABEÇALHO -->
     <header class="header">
-
         <div class="container header-content">
 
             <a href="index.html" class="brand">
                 <span class="brand-icon">PF</span>
-
                 <span class="brand-name">
                     Precifica<span>Fácil</span>
                 </span>
@@ -45,19 +42,15 @@
             </nav>
 
         </div>
-
     </header>
 
-    <!-- CONTEÚDO PRINCIPAL -->
     <main>
 
         <!-- APRESENTAÇÃO -->
         <section class="hero" id="inicio">
-
             <div class="container hero-content">
 
                 <div class="hero-text">
-
                     <span class="eyebrow">
                         GESTÃO INTELIGENTE PARA SEU NEGÓCIO
                     </span>
@@ -68,18 +61,16 @@
                     </h1>
 
                     <p>
-                        Organize seus custos, forme preços de venda
+                        Organize seus custos, calcule seus gastos
                         e acompanhe seus lucros em um só lugar.
                     </p>
 
                     <a href="#calculadora" class="button button-primary">
                         Começar agora
                     </a>
-
                 </div>
 
                 <div class="hero-card">
-
                     <span class="hero-card-label">
                         Seu negócio merece crescer
                     </span>
@@ -92,14 +83,12 @@
                     <p>
                         Transforme seus números em decisões melhores.
                     </p>
-
                 </div>
 
             </div>
-
         </section>
 
-        <!-- INDICADORES -->
+        <!-- PAINEL FINANCEIRO -->
         <section class="container dashboard" id="dashboard">
 
             <div class="section-heading">
@@ -130,7 +119,6 @@
                 </article>
 
             </div>
-
         </section>
 
         <!-- CALCULADORA -->
@@ -141,17 +129,16 @@
                     <span class="eyebrow">FERRAMENTA PRINCIPAL</span>
                     <h2>Calculadora de preços</h2>
                     <p>
-                        Preencha as informações para calcular
-                        o preço ideal de venda.
+                        Informe os custos e despesas para descobrir
+                        quanto cobrar pelo seu produto ou serviço.
                     </p>
                 </div>
             </div>
 
             <form id="pricingForm">
 
-                <!-- DADOS DO PRODUTO -->
+                <!-- 01. IDENTIFICAÇÃO -->
                 <div class="form-card">
-
                     <h3>01. Identificação</h3>
 
                     <div class="form-grid">
@@ -160,20 +147,15 @@
                             <label for="productName">
                                 Nome do produto ou serviço
                             </label>
-
-                            <input
-                                type="text"
-                                id="productName"
+                            <input type="text" id="productName"
                                 placeholder="Ex.: Bolo de chocolate"
-                                required
-                            >
+                                required>
                         </div>
 
                         <div class="form-group">
                             <label for="businessType">
                                 Tipo de negócio
                             </label>
-
                             <select id="businessType">
                                 <option value="producao">Produção</option>
                                 <option value="comercio">Comércio</option>
@@ -183,26 +165,17 @@
 
                         <div class="form-group">
                             <label for="quantity">
-                                Quantidade
+                                Quantidade produzida ou realizada
                             </label>
-
-                            <input
-                                type="number"
-                                id="quantity"
-                                min="1"
-                                step="1"
-                                value="1"
-                                required
-                            >
+                            <input type="number" id="quantity"
+                                min="1" step="1" value="1" required>
                         </div>
 
                     </div>
-
                 </div>
 
-                <!-- CUSTOS -->
+                <!-- 02. CUSTOS DIRETOS -->
                 <div class="form-card">
-
                     <h3>02. Custos diretos</h3>
 
                     <div class="form-grid">
@@ -211,118 +184,222 @@
                             <label for="materials">
                                 Materiais ou mercadoria (R$)
                             </label>
-
-                            <input
-                                type="number"
-                                id="materials"
-                                min="0"
-                                step="0.01"
-                                value="0"
-                            >
+                            <input type="number" id="materials"
+                                min="0" step="0.01" value="0">
                         </div>
 
                         <div class="form-group">
                             <label for="labor">
-                                Mão de obra (R$)
+                                Mão de obra desta produção (R$)
                             </label>
-
-                            <input
-                                type="number"
-                                id="labor"
-                                min="0"
-                                step="0.01"
-                                value="0"
-                            >
+                            <input type="number" id="labor"
+                                min="0" step="0.01" value="0">
                         </div>
 
                         <div class="form-group">
                             <label for="packaging">
                                 Embalagens (R$)
                             </label>
-
-                            <input
-                                type="number"
-                                id="packaging"
-                                min="0"
-                                step="0.01"
-                                value="0"
-                            >
+                            <input type="number" id="packaging"
+                                min="0" step="0.01" value="0">
                         </div>
 
                         <div class="form-group">
-                            <label for="otherCosts">
-                                Outros custos (R$)
+                            <label for="freight">
+                                Frete e transporte (R$)
                             </label>
+                            <input type="number" id="freight"
+                                min="0" step="0.01" value="0">
+                        </div>
 
-                            <input
-                                type="number"
-                                id="otherCosts"
-                                min="0"
-                                step="0.01"
-                                value="0"
-                            >
+                        <div class="form-group full-width">
+                            <label for="otherCosts">
+                                Outros custos diretos (R$)
+                            </label>
+                            <input type="number" id="otherCosts"
+                                min="0" step="0.01" value="0">
                         </div>
 
                     </div>
-
                 </div>
 
-                <!-- DESPESAS E MARGEM -->
+                <!-- 03. CONSUMO DE RECURSOS -->
                 <div class="form-card">
+                    <h3>03. Consumo de recursos</h3>
 
-                    <h3>03. Despesas e lucratividade</h3>
+                    <p>
+                        Informe o consumo utilizado nesta produção
+                        ou execução do serviço.
+                    </p>
+
+                    <h4>Energia elétrica</h4>
 
                     <div class="form-grid">
 
                         <div class="form-group">
-                            <label for="fixedExpenses">
-                                Despesas fixas (R$)
+                            <label for="energyKwh">
+                                Consumo (kWh)
                             </label>
-
-                            <input
-                                type="number"
-                                id="fixedExpenses"
-                                min="0"
-                                step="0.01"
-                                value="0"
-                            >
+                            <input type="number" id="energyKwh"
+                                min="0" step="0.01" value="0">
                         </div>
 
                         <div class="form-group">
-                            <label for="fees">
-                                Taxas e impostos (%)
+                            <label for="energyRate">
+                                Preço por kWh (R$)
                             </label>
-
-                            <input
-                                type="number"
-                                id="fees"
-                                min="0"
-                                max="99"
-                                step="0.1"
-                                value="0"
-                            >
-                        </div>
-
-                        <div class="form-group">
-                            <label for="profitMargin">
-                                Margem desejada (%)
-                            </label>
-
-                            <input
-                                type="number"
-                                id="profitMargin"
-                                min="0"
-                                max="99"
-                                step="0.1"
-                                value="30"
-                            >
+                            <input type="number" id="energyRate"
+                                min="0" step="0.0001" value="0">
                         </div>
 
                     </div>
 
+                    <h4>Água</h4>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="waterM3">
+                                Consumo (m³)
+                            </label>
+                            <input type="number" id="waterM3"
+                                min="0" step="0.001" value="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="waterRate">
+                                Preço por m³ (R$)
+                            </label>
+                            <input type="number" id="waterRate"
+                                min="0" step="0.01" value="0">
+                        </div>
+
+                    </div>
+
+                    <h4>Gás de cozinha</h4>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="gasCylinderPrice">
+                                Preço do botijão (R$)
+                            </label>
+                            <input type="number" id="gasCylinderPrice"
+                                min="0" step="0.01" value="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="gasCylinderHours">
+                                Duração estimada do botijão (horas)
+                            </label>
+                            <input type="number" id="gasCylinderHours"
+                                min="0" step="0.1" value="0">
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="gasHoursUsed">
+                                Horas de uso nesta produção
+                            </label>
+                            <input type="number" id="gasHoursUsed"
+                                min="0" step="0.1" value="0">
+                        </div>
+
+                    </div>
                 </div>
 
-                <button type="submit" class="button button-primary calculate-button">
+                <!-- 04. DESPESAS FIXAS MENSAIS -->
+                <div class="form-card">
+                    <h3>04. Despesas fixas mensais</h3>
+
+                    <p>
+                        Informe os gastos mensais do negócio.
+                        Eles serão distribuídos conforme a quantidade
+                        prevista de unidades ou serviços no mês.
+                    </p>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="monthlyRent">
+                                Aluguel (R$/mês)
+                            </label>
+                            <input type="number" id="monthlyRent"
+                                min="0" step="0.01" value="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="monthlyInternet">
+                                Internet e telefone (R$/mês)
+                            </label>
+                            <input type="number" id="monthlyInternet"
+                                min="0" step="0.01" value="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="monthlyMaintenance">
+                                Manutenção (R$/mês)
+                            </label>
+                            <input type="number" id="monthlyMaintenance"
+                                min="0" step="0.01" value="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="monthlyDepreciation">
+                                Depreciação de equipamentos (R$/mês)
+                            </label>
+                            <input type="number" id="monthlyDepreciation"
+                                min="0" step="0.01" value="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="monthlyOtherFixed">
+                                Outras despesas fixas (R$/mês)
+                            </label>
+                            <input type="number" id="monthlyOtherFixed"
+                                min="0" step="0.01" value="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="monthlyUnits">
+                                Unidades ou serviços previstos por mês
+                            </label>
+                            <input type="number" id="monthlyUnits"
+                                min="0" step="1" value="0">
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- 05. PREÇO E LUCRATIVIDADE -->
+                <div class="form-card">
+                    <h3>05. Preço e lucratividade</h3>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="fees">
+                                Taxas e impostos sobre vendas (%)
+                            </label>
+                            <input type="number" id="fees"
+                                min="0" max="99" step="0.1" value="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profitMargin">
+                                Margem de lucro desejada (%)
+                            </label>
+                            <input type="number" id="profitMargin"
+                                min="0" max="99" step="0.1" value="30">
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- CAMPO TEMPORÁRIO DE COMPATIBILIDADE -->
+                <input type="hidden" id="fixedExpenses" value="0">
+
+                <button type="submit"
+                    class="button button-primary calculate-button">
                     Calcular preço de venda
                 </button>
 
@@ -337,13 +414,8 @@
                 </div>
 
                 <div class="recommended-price">
-
                     <span>Preço recomendado por unidade</span>
-
-                    <strong id="recommendedPrice">
-                        R$ 0,00
-                    </strong>
-
+                    <strong id="recommendedPrice">R$ 0,00</strong>
                 </div>
 
                 <div class="result-grid">
@@ -372,11 +444,15 @@
 
                 <div class="result-actions">
 
-                    <button type="button" class="button button-primary" id="saveCalculation">
+                    <button type="button"
+                        class="button button-primary"
+                        id="saveCalculation">
                         Salvar cálculo
                     </button>
 
-                    <button type="button" class="button button-secondary" id="newCalculation">
+                    <button type="button"
+                        class="button button-secondary"
+                        id="newCalculation">
                         Novo cálculo
                     </button>
 
@@ -398,12 +474,10 @@
             </div>
 
             <div id="historyList" class="history-list">
-
                 <div class="empty-state">
                     <span>📊</span>
                     <p>Nenhum cálculo salvo até o momento.</p>
                 </div>
-
             </div>
 
         </section>
@@ -417,6 +491,7 @@
 
             <a href="#inicio" class="brand footer-brand">
                 <span class="brand-icon">PF</span>
+
                 <span class="brand-name">
                     Precifica<span>Fácil</span>
                 </span>
