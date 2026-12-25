@@ -1,33 +1,23 @@
 
 /* =========================================
-   PRECIFICA FACIL
-   CSS PRINCIPAL - VERSAO 1.0
+   PRECIFICA FÁCIL
+   ESTILOS PRINCIPAIS
 ========================================= */
 
-/* 1. CONFIGURACOES GERAIS */
-
 :root {
-    --primary: #176B57;
-    --primary-dark: #123B35;
-    --primary-light: #E2F3EC;
-
-    --background: #F5F8F6;
-    --surface: #FFFFFF;
-
-    --text: #172B27;
-    --text-light: #71817B;
-
-    --border: #E2EAE5;
-
-    --success: #16865D;
-    --danger: #C0392B;
-
-    --shadow: 0 8px 25px rgba(18, 59, 53, 0.06);
-
+    --primary: #123b35;
+    --primary-light: #1c554a;
+    --secondary: #d9a441;
+    --background: #f5f7f5;
+    --surface: #ffffff;
+    --text: #24332f;
+    --muted: #75817c;
+    --border: #e2e9e5;
+    --success: #21865c;
+    --danger: #c84d4d;
     --radius: 16px;
+    --shadow: 0 8px 25px rgba(18, 59, 53, 0.07);
 }
-
-/* 2. RESET */
 
 * {
     margin: 0;
@@ -37,6 +27,7 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 90px;
 }
 
 body {
@@ -44,12 +35,6 @@ body {
     background: var(--background);
     color: var(--text);
     line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-}
-
-a {
-    text-decoration: none;
-    color: inherit;
 }
 
 button,
@@ -58,30 +43,36 @@ select {
     font: inherit;
 }
 
-button {
-    cursor: pointer;
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
 }
 
 .container {
-    width: 100%;
-    max-width: 1160px;
+    width: min(1120px, 92%);
     margin: 0 auto;
-    padding-left: 22px;
-    padding-right: 22px;
 }
 
 .hidden {
     display: none !important;
 }
 
-/* 3. CABECALHO */
+/* =========================================
+   CABEÇALHO
+========================================= */
 
 .header {
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
+    background: var(--primary);
+    color: white;
     position: sticky;
     top: 0;
     z-index: 100;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.12);
 }
 
 .header-content {
@@ -101,63 +92,100 @@ button {
 .brand-icon {
     width: 40px;
     height: 40px;
-    border-radius: 12px;
-    background: var(--primary);
-    color: white;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 14px;
-    letter-spacing: -1px;
+    display: grid;
+    place-items: center;
+    background: var(--secondary);
+    color: var(--primary);
+    border-radius: 11px;
+    font-weight: 900;
 }
 
 .brand-name {
-    font-size: 19px;
-    letter-spacing: -0.7px;
+    font-size: 20px;
+    color: white;
 }
 
 .brand-name span {
-    color: var(--primary);
+    color: var(--secondary);
 }
 
 .navigation {
     display: flex;
     align-items: center;
-    gap: 32px;
+    gap: 28px;
 }
 
 .navigation a {
-    color: var(--text-light);
     font-size: 14px;
     font-weight: 600;
+    color: #e3eee9;
     transition: color 0.2s;
 }
 
 .navigation a:hover {
-    color: var(--primary);
+    color: var(--secondary);
 }
 
 .menu-button {
     display: none;
     border: 0;
-    background: var(--primary-light);
-    color: var(--primary);
-    padding: 9px 13px;
-    border-radius: 9px;
-    font-size: 21px;
+    background: transparent;
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
 }
 
-/* 4. APRESENTACAO */
+/* =========================================
+   BOTÕES
+========================================= */
+
+.button {
+    min-height: 48px;
+    padding: 12px 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+}
+
+.button-primary {
+    background: var(--secondary);
+    color: var(--primary);
+}
+
+.button-primary:hover {
+    background: #e8b858;
+}
+
+.button-secondary {
+    background: #e8efeb;
+    color: var(--primary);
+}
+
+.button-secondary:hover {
+    background: #dce8e1;
+}
+
+/* =========================================
+   APRESENTAÇÃO
+========================================= */
 
 .hero {
     background: linear-gradient(
         120deg,
-        #123B35 0%,
-        #176B57 100%
+        #123b35,
+        #1c554a
     );
-
     color: white;
-    padding: 85px 0;
+    padding: 75px 0;
     overflow: hidden;
 }
 
@@ -165,215 +193,185 @@ button {
     display: grid;
     grid-template-columns: 1.3fr 0.7fr;
     align-items: center;
-    gap: 65px;
+    gap: 55px;
 }
 
 .eyebrow {
     display: inline-block;
-    color: var(--primary);
+    color: var(--secondary);
     font-size: 11px;
     font-weight: 800;
-    letter-spacing: 1.5px;
+    letter-spacing: 1.7px;
     margin-bottom: 12px;
 }
 
-.hero .eyebrow {
-    color: #A8DCC9;
-}
-
-.hero-text h1 {
-    font-size: clamp(35px, 5vw, 55px);
-    line-height: 1.12;
-    letter-spacing: -2px;
+.hero h1 {
     max-width: 650px;
-    margin-bottom: 22px;
+    font-size: clamp(34px, 5vw, 54px);
+    line-height: 1.13;
+    margin-bottom: 20px;
 }
 
 .hero-text p {
-    max-width: 520px;
-    color: #D5E8E0;
+    max-width: 510px;
+    color: #dce9e3;
     font-size: 16px;
-    margin-bottom: 30px;
+    margin-bottom: 28px;
 }
 
 .hero-card {
-    background: rgba(255, 255, 255, 0.10);
-    border: 1px solid rgba(255, 255, 255, 0.20);
-    border-radius: 22px;
     padding: 30px;
-    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.17);
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
 }
 
 .hero-card-label {
-    color: #B9E0D1;
     font-size: 12px;
-    font-weight: 700;
+    color: #dce9e3;
 }
 
 .hero-card-icon {
-    width: 62px;
-    height: 62px;
-    background: rgba(255, 255, 255, 0.15);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 17px;
-    font-size: 34px;
-    margin: 28px 0 22px;
+    width: 58px;
+    height: 58px;
+    margin: 22px 0;
+    display: grid;
+    place-items: center;
+    background: var(--secondary);
+    color: var(--primary);
+    border-radius: 15px;
+    font-size: 30px;
+    font-weight: bold;
 }
 
 .hero-card h2 {
-    font-size: 24px;
+    font-size: 25px;
     line-height: 1.3;
 }
 
 .hero-card p {
-    color: #D5E8E0;
-    font-size: 13px;
-    margin-top: 14px;
-}
-
-/* 5. BOTOES */
-
-.button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border: none;
-    border-radius: 11px;
-    padding: 13px 22px;
+    margin-top: 15px;
+    color: #dce9e3;
     font-size: 14px;
-    font-weight: 700;
-    transition: all 0.2s ease;
 }
 
-.button-primary {
-    background: var(--primary);
-    color: white;
-}
-
-.hero .button-primary {
-    background: white;
-    color: var(--primary-dark);
-}
-
-.button-primary:hover {
-    background: var(--primary-dark);
-    color: white;
-    transform: translateY(-2px);
-}
-
-.hero .button-primary:hover {
-    background: var(--primary-light);
-    color: var(--primary-dark);
-}
-
-.button-secondary {
-    background: var(--primary-light);
-    color: var(--primary);
-}
-
-.button-secondary:hover {
-    background: #CCE9DC;
-}
-
-.calculate-button {
-    width: 100%;
-    margin-top: 5px;
-    min-height: 50px;
-}
-
-/* 6. TITULOS DE SECAO */
+/* =========================================
+   TÍTULOS DAS SEÇÕES
+========================================= */
 
 .section-heading {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 23px;
+    margin-bottom: 25px;
 }
 
 .section-heading h2 {
-    font-size: 25px;
-    letter-spacing: -0.8px;
+    font-size: 27px;
+    line-height: 1.3;
+    color: var(--primary);
 }
 
 .section-heading p {
-    color: var(--text-light);
-    font-size: 13px;
-    margin-top: 4px;
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 7px;
 }
 
-/* 7. RESUMO FINANCEIRO */
+/* =========================================
+   PAINEL FINANCEIRO
+========================================= */
 
 .dashboard {
-    padding-top: 65px;
-    padding-bottom: 35px;
+    padding-top: 55px;
 }
 
 .summary-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 17px;
+    gap: 18px;
 }
 
 .summary-card {
+    padding: 23px;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 23px;
     box-shadow: var(--shadow);
 }
 
-.summary-card span,
-.summary-card small {
+.summary-card span {
     display: block;
-    color: var(--text-light);
-    font-size: 12px;
+    color: var(--muted);
+    font-size: 13px;
 }
 
 .summary-card strong {
     display: block;
-    font-size: 25px;
-    margin: 10px 0 5px;
-    letter-spacing: -0.8px;
+    color: var(--primary);
+    font-size: 27px;
+    margin: 9px 0;
+    overflow-wrap: anywhere;
 }
 
 .summary-card small {
+    color: var(--muted);
     font-size: 11px;
 }
 
-/* 8. CALCULADORA */
+/* =========================================
+   CALCULADORA
+========================================= */
 
 .calculator-section {
-    padding-top: 40px;
-    padding-bottom: 70px;
+    padding-top: 70px;
+    padding-bottom: 45px;
+}
+
+#pricingForm {
+    display: grid;
+    gap: 20px;
 }
 
 .form-card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 25px;
-    margin-bottom: 16px;
+    padding: 28px;
     box-shadow: var(--shadow);
 }
 
 .form-card h3 {
-    font-size: 16px;
-    margin-bottom: 22px;
-    color: var(--primary-dark);
+    color: var(--primary);
+    font-size: 19px;
+    margin-bottom: 18px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid var(--border);
+}
+
+.form-card h4 {
+    color: var(--primary-light);
+    font-size: 15px;
+    margin: 25px 0 14px;
+}
+
+.form-card > p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: -8px;
+    margin-bottom: 20px;
 }
 
 .form-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 19px;
 }
 
 .form-group {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 7px;
 }
 
 .full-width {
@@ -381,92 +379,111 @@ button {
 }
 
 .form-group label {
-    font-size: 12px;
+    color: var(--text);
+    font-size: 13px;
     font-weight: 700;
-    color: var(--text-light);
 }
 
 .form-group input,
 .form-group select {
     width: 100%;
-    min-height: 47px;
-    border: 1px solid var(--border);
-    background: #FAFCFB;
-    color: var(--text);
-    border-radius: 10px;
+    min-height: 48px;
     padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #fbfcfb;
+    color: var(--text);
     outline: none;
     transition: border 0.2s, box-shadow 0.2s;
 }
 
 .form-group input:focus,
 .form-group select:focus {
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(23, 107, 87, 0.10);
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 3px rgba(28, 85, 74, 0.10);
 }
 
 .form-group input::placeholder {
-    color: #A5B0AA;
+    color: #a6b0aa;
 }
 
-/* 9. RESULTADOS */
+.calculate-button {
+    width: 100%;
+    min-height: 55px;
+    font-size: 16px;
+    margin-top: 5px;
+}
+
+/* =========================================
+   RESULTADOS
+========================================= */
 
 .result-section {
+    margin-top: 30px;
+    padding: 30px;
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 28px;
-    margin-top: 25px;
+    border-radius: var(--radius);
     box-shadow: var(--shadow);
 }
 
+.result-header {
+    margin-bottom: 22px;
+}
+
 .result-header h2 {
-    font-size: 22px;
+    color: var(--primary);
+    font-size: 24px;
 }
 
 .recommended-price {
-    background: var(--primary-dark);
+    padding: 28px;
+    background: var(--primary);
     color: white;
-    border-radius: 16px;
-    padding: 27px;
-    margin: 22px 0;
+    border-radius: 15px;
+    text-align: center;
+    margin-bottom: 20px;
 }
 
 .recommended-price span {
     display: block;
-    font-size: 13px;
-    color: #C4E2D6;
+    font-size: 14px;
+    color: #dce9e3;
 }
 
 .recommended-price strong {
     display: block;
-    font-size: 37px;
-    letter-spacing: -1px;
-    margin-top: 7px;
+    font-size: clamp(32px, 7vw, 46px);
+    color: var(--secondary);
+    margin-top: 8px;
+    overflow-wrap: anywhere;
 }
 
 .result-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+    gap: 14px;
 }
 
 .result-card {
-    background: var(--background);
+    padding: 20px;
+    background: #f5f8f6;
     border: 1px solid var(--border);
-    padding: 17px;
     border-radius: 12px;
 }
 
 .result-card span {
     display: block;
-    color: var(--text-light);
+    color: var(--muted);
     font-size: 12px;
-    margin-bottom: 7px;
 }
 
 .result-card strong {
-    font-size: 18px;
+    display: block;
+    margin-top: 7px;
+    color: var(--primary);
+    font-size: 21px;
+    overflow-wrap: anywhere;
 }
 
 .result-actions {
@@ -475,109 +492,132 @@ button {
     margin-top: 22px;
 }
 
-.result-actions .button {
+.result-actions button {
     flex: 1;
 }
 
-/* 10. HISTORICO */
+/* =========================================
+   HISTÓRICO
+========================================= */
 
 .history-section {
-    padding-top: 30px;
+    padding-top: 40px;
     padding-bottom: 75px;
 }
 
 .history-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+    display: grid;
+    gap: 15px;
 }
 
 .empty-state {
+    padding: 35px 20px;
     background: var(--surface);
     border: 1px dashed var(--border);
     border-radius: var(--radius);
-    padding: 40px 20px;
     text-align: center;
-    color: var(--text-light);
+    color: var(--muted);
 }
 
 .empty-state span {
+    display: block;
     font-size: 35px;
+    margin-bottom: 10px;
 }
 
-.empty-state p {
-    margin-top: 10px;
+.history-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    box-shadow: var(--shadow);
+}
+
+.history-info {
+    min-width: 0;
+}
+
+.history-info h3 {
+    color: var(--primary);
+    font-size: 17px;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.history-info p {
+    color: var(--muted);
     font-size: 13px;
+    margin: 5px 0;
 }
 
-/* 11. RODAPE */
+.history-info details {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+}
+
+.history-info summary {
+    color: var(--primary-light);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 5px 0;
+}
+
+.delete-calculation {
+    flex-shrink: 0;
+    padding: 9px 13px;
+    border: 1px solid #f0cccc;
+    border-radius: 8px;
+    background: #fff5f5;
+    color: var(--danger);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.delete-calculation:hover {
+    background: #ffe8e8;
+}
+
+/* =========================================
+   RODAPÉ
+========================================= */
 
 .footer {
-    background: var(--primary-dark);
+    padding: 35px 0;
+    background: var(--primary);
     color: white;
-    padding: 40px 0;
     text-align: center;
 }
 
 .footer-brand {
-    justify-content: center;
-    margin-bottom: 13px;
-}
-
-.footer .brand-name span {
-    color: #A8DCC9;
+    margin-bottom: 12px;
 }
 
 .footer p {
-    color: #C4DED3;
+    color: #dce9e3;
     font-size: 13px;
-    margin-bottom: 15px;
+    margin-bottom: 18px;
 }
 
 .footer small {
-    color: #91B5A7;
+    color: #aebfb7;
     font-size: 11px;
 }
 
-/* 12. RESPONSIVIDADE - TABLETS */
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
 
-@media (max-width: 850px) {
-
-    .hero-content {
-        grid-template-columns: 1fr 0.8fr;
-        gap: 30px;
-    }
-
-    .hero-text h1 {
-        font-size: 39px;
-    }
-
-    .navigation {
-        gap: 18px;
-    }
-
-}
-
-/* 13. RESPONSIVIDADE - CELULARES */
-
-@media (max-width: 650px) {
-
-    .container {
-        padding-left: 17px;
-        padding-right: 17px;
-    }
+@media (max-width: 760px) {
 
     .header-content {
-        min-height: 66px;
-    }
-
-    .brand-name {
-        font-size: 17px;
-    }
-
-    .brand-icon {
-        width: 36px;
-        height: 36px;
+        min-height: 68px;
     }
 
     .menu-button {
@@ -587,19 +627,24 @@ button {
     .navigation {
         display: none;
         position: absolute;
-        top: 66px;
+        top: 68px;
         left: 0;
-        width: 100%;
-        padding: 18px;
-        background: white;
-        border-bottom: 1px solid var(--border);
+        right: 0;
         flex-direction: column;
-        align-items: flex-start;
-        gap: 18px;
+        align-items: stretch;
+        gap: 0;
+        padding: 10px 4%;
+        background: var(--primary);
+        border-top: 1px solid rgba(255,255,255,0.12);
     }
 
     .navigation.active {
         display: flex;
+    }
+
+    .navigation a {
+        padding: 13px 8px;
+        border-bottom: 1px solid rgba(255,255,255,0.10);
     }
 
     .hero {
@@ -608,49 +653,36 @@ button {
 
     .hero-content {
         grid-template-columns: 1fr;
-        gap: 35px;
+        gap: 30px;
     }
 
-    .hero-text h1 {
-        font-size: 36px;
-        letter-spacing: -1.3px;
-    }
-
-    .hero-text p {
-        font-size: 14px;
+    .hero h1 {
+        font-size: 37px;
     }
 
     .hero-card {
-        padding: 23px;
-    }
-
-    .hero-card-icon {
-        margin: 18px 0;
-    }
-
-    .dashboard {
-        padding-top: 43px;
+        padding: 24px;
     }
 
     .summary-grid {
         grid-template-columns: 1fr;
-        gap: 11px;
+        gap: 12px;
     }
 
     .summary-card {
-        padding: 17px;
+        padding: 19px;
     }
 
     .summary-card strong {
-        font-size: 22px;
+        font-size: 24px;
     }
 
-    .section-heading h2 {
-        font-size: 22px;
+    .calculator-section {
+        padding-top: 55px;
     }
 
     .form-card {
-        padding: 19px;
+        padding: 21px 17px;
     }
 
     .form-grid {
@@ -658,45 +690,48 @@ button {
         gap: 15px;
     }
 
+    .full-width {
+        grid-column: auto;
+    }
+
     .result-section {
-        padding: 20px;
-    }
-
-    .recommended-price {
-        padding: 22px;
-    }
-
-    .recommended-price strong {
-        font-size: 31px;
+        padding: 22px 17px;
     }
 
     .result-grid {
         grid-template-columns: 1fr 1fr;
+        gap: 10px;
     }
 
     .result-card {
-        padding: 13px;
+        padding: 15px 12px;
     }
 
     .result-card strong {
-        font-size: 15px;
+        font-size: 17px;
     }
 
     .result-actions {
         flex-direction: column;
     }
 
-    .footer {
-        padding: 35px 0;
+    .history-item {
+        flex-direction: column;
+    }
+
+    .delete-calculation {
+        align-self: flex-start;
     }
 
 }
 
-/* 14. CELULARES PEQUENOS */
+@media (max-width: 380px) {
 
-@media (max-width: 360px) {
+    .brand-name {
+        font-size: 17px;
+    }
 
-    .hero-text h1 {
+    .hero h1 {
         font-size: 31px;
     }
 
@@ -704,8 +739,8 @@ button {
         grid-template-columns: 1fr;
     }
 
-    .recommended-price strong {
-        font-size: 27px;
+    .section-heading h2 {
+        font-size: 23px;
     }
 
 }
